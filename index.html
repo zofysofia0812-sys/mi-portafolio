@@ -1,17 +1,36 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Portafolio | Desarrollo de Software</title>
+    <title>Portafolio | Ingeniería y Desarrollo de Software</title>
     <style>
         :root {
             --bg-color: #0f172a;
-            --card-bg: #1e293b;
+            --bg-elevated: #1e293b;
+            --bg-subtle: #0b1120;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
+            --border-color: #334155;
             --accent: #38bdf8;
             --accent-hover: #0284c7;
+            --accent-text: #082f49;
+            --success: #22c55e;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f8fafc;
+            --bg-elevated: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --accent-text: #ffffff;
+            --success: #16a34a;
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
         }
 
         * {
@@ -21,36 +40,61 @@
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.6;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Navegación */
+        /* Header y Navegación */
         header {
-            background-color: rgba(15, 23, 42, 0.9);
+            background-color: color-mix(in srgb, var(--bg-color) 88%, transparent);
             backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
-            border-bottom: 1px solid #334155;
-            padding: 1rem 2rem;
+            z-index: 50;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
         }
 
         .logo {
-            font-weight: 700;
-            font-size: 1.25rem;
+            font-weight: 800;
+            font-size: 1.2rem;
             color: var(--accent);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.25rem;
         }
 
         nav a {
             color: var(--text-main);
             text-decoration: none;
-            margin-left: 1.5rem;
             font-size: 0.95rem;
+            font-weight: 500;
             transition: color 0.2s;
         }
 
@@ -58,78 +102,186 @@
             color: var(--accent);
         }
 
-        /* Sección Principal (Hero) */
-        .hero {
-            max-width: 900px;
-            margin: 5rem auto;
-            padding: 0 2rem;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        .hero p {
-            color: var(--text-muted);
-            font-size: 1.15rem;
-            max-width: 600px;
-            margin: 0 auto 2rem;
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: #0f172a;
-            padding: 0.75rem 1.75rem;
+        .icon-btn {
+            background: var(--bg-elevated);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 0.45rem 0.75rem;
             border-radius: 8px;
-            text-decoration: none;
+            cursor: pointer;
+            font-size: 0.9rem;
             font-weight: 600;
-            transition: background-color 0.2s;
+            transition: all 0.2s;
         }
 
-        .btn:hover {
-            background-color: var(--accent-hover);
-            color: #fff;
+        .icon-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
         }
 
-        /* Sección de Proyectos */
+        .menu-toggle {
+            display: none;
+        }
+
+        /* Contenedor general */
         .container {
-            max-width: 1000px;
-            margin: 4rem auto;
-            padding: 0 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
         }
 
         .section-title {
             font-size: 1.8rem;
-            margin-bottom: 2rem;
             border-left: 4px solid var(--accent);
-            padding-left: 1rem;
+            padding-left: 0.9rem;
         }
 
+        /* Hero */
+        .hero {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 5rem 1.5rem 3.5rem;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-color);
+            color: var(--accent);
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 5vw, 3.2rem);
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            background-color: var(--accent);
+            color: var(--accent-text);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background-color: var(--bg-elevated);
+        }
+
+        /* Filtros */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            background: var(--bg-elevated);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--accent);
+            color: var(--accent-text);
+            border-color: var(--accent);
+        }
+
+        /* Grid y Tarjetas */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
             gap: 1.5rem;
         }
 
         .card {
-            background-color: var(--card-bg);
+            background-color: var(--bg-elevated);
             padding: 1.5rem;
             border-radius: 12px;
-            border: 1px solid #334155;
-            transition: transform 0.2s;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
         }
 
         .card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .card.hidden {
+            display: none;
         }
 
         .card h3 {
             margin-bottom: 0.5rem;
             color: var(--accent);
+            font-size: 1.2rem;
         }
 
         .card p {
@@ -138,75 +290,525 @@
             margin-bottom: 1rem;
         }
 
-        .tag {
-            display: inline-block;
-            background: #0f172a;
-            color: var(--accent);
-            font-size: 0.75rem;
-            padding: 0.25rem 0.6rem;
-            border-radius: 4px;
-            margin-right: 0.4rem;
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.25rem;
         }
 
-        /* Pie de página */
+        .tag {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--accent);
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.22rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .link-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* Habilidades */
+        .skill-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .skill-box h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skill-item {
+            margin-bottom: 0.9rem;
+        }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: var(--bg-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 999px;
+        }
+
+        /* Contacto */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.7rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-elevated);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: 2px solid var(--accent);
+            border-color: var(--accent);
+        }
+
+        .status-msg {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--success);
+            min-height: 1.4rem;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            max-width: 560px;
+            width: 100%;
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+        }
+
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .modal h3 {
+            color: var(--accent);
+            font-size: 1.35rem;
+        }
+
+        .modal ul {
+            margin: 0.75rem 0 1.25rem 1.25rem;
+            color: var(--text-muted);
+        }
+
+        .modal li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Footer */
         footer {
             text-align: center;
-            padding: 3rem 1rem;
-            margin-top: 5rem;
-            border-top: 1px solid #334155;
+            padding: 2.5rem 1rem;
+            border-top: 1px solid var(--border-color);
             color: var(--text-muted);
             font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-elevated);
+                border-bottom: 1px solid var(--border-color);
+                flex-direction: column;
+                padding: 1rem 1.5rem;
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: inline-block;
+            }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo">&lt;DevPortfolio /&gt;</div>
-        <nav>
-            <a href="#inicio">Inicio</a>
-            <a href="#proyectos">Proyectos</a>
-            <a href="#contacto">Contacto</a>
-        </nav>
+        <div class="nav-wrapper">
+            <a href="#inicio" class="logo">&lt;DevPortfolio /&gt;</a>
+
+            <div class="nav-controls">
+                <nav id="navMenu">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#proyectos">Proyectos</a>
+                    <a href="#habilidades">Habilidades</a>
+                    <a href="#contacto">Contacto</a>
+                </nav>
+                <button id="themeToggle" class="icon-btn" type="button" aria-label="Cambiar tema">☀️</button>
+                <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Abrir menú">☰</button>
+            </div>
+        </div>
     </header>
 
     <main>
         <section id="inicio" class="hero">
-            <h1>Hola, soy Desarrollador de Software</h1>
-            <p>Construyo aplicaciones limpias, escalables y bien estructuradas. Aquí puedes explorar algunos de mis proyectos recientes y arquitectura de código.</p>
-            <a href="#proyectos" class="btn">Ver Proyectos</a>
+            <span class="badge">Disponible para proyectos y colaboraciones</span>
+            <h1>Construyo software limpio con <span>arquitectura sólida</span></h1>
+            <p>Enfocado en diseño modular, estructuras de datos eficientes e interfaces claras. Explora mis proyectos, habilidades técnicas y formas de contacto.</p>
+            <div class="hero-actions">
+                <a href="#proyectos" class="btn">Explorar proyectos</a>
+                <a href="#contacto" class="btn btn-outline">Contactar</a>
+            </div>
         </section>
 
         <section id="proyectos" class="container">
-            <h2 class="section-title">Proyectos Destacados</h2>
+            <div class="section-header">
+                <h2 class="section-title">Proyectos Destacados</h2>
+                <div class="filters" role="group" aria-label="Filtrar proyectos">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="arquitectura">Arquitectura</button>
+                    <button class="filter-btn" data-filter="algoritmos">Estructuras y Grafos</button>
+                    <button class="filter-btn" data-filter="ui">UI/UX</button>
+                </div>
+            </div>
+
             <div class="grid">
-                <article class="card">
-                    <h3>Sistema de Gestión</h3>
-                    <p>Aplicación orientada a objetos aplicando principios SOLID y patrones de diseño para desacoplar la lógica de negocio.</p>
-                    <span class="tag">Java</span>
-                    <span class="tag">Arquitectura</span>
+                <article class="card" data-category="arquitectura">
+                    <div>
+                        <h3>Sistema Modular de Gestión</h3>
+                        <p>Aplicación orientada a objetos aplicando principios SOLID, inyección de dependencias y patrones de diseño para reducir el acoplamiento.</p>
+                        <div class="tags">
+                            <span class="tag">Java</span>
+                            <span class="tag">SOLID</span>
+                            <span class="tag">Patrones</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span style="color: var(--text-muted); font-size: 0.85rem;">Arquitectura de Software</span>
+                        <button class="link-btn" onclick="openModal('gestion')">Ver detalles →</button>
+                    </div>
                 </article>
 
-                <article class="card">
-                    <h3>Simulador de Grafos</h3>
-                    <p>Motor de simulación basado en listas de adyacencia y estructuras de datos en memoria con registro de eventos.</p>
-                    <span class="tag">C++</span>
-                    <span class="tag">Estructuras de Datos</span>
+                <article class="card" data-category="algoritmos">
+                    <div>
+                        <h3>Simulador de Redes en Grafos</h3>
+                        <p>Simulación en C++ basada en listas de adyacencia, estados dinámicos, inventarios y registro de eventos en archivo.</p>
+                        <div class="tags">
+                            <span class="tag">C++</span>
+                            <span class="tag">Grafos</span>
+                            <span class="tag">Listas Enlazadas</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span style="color: var(--text-muted); font-size: 0.85rem;">Estructuras de Datos</span>
+                        <button class="link-btn" onclick="openModal('grafos')">Ver detalles →</button>
+                    </div>
                 </article>
 
-                <article class="card">
-                    <h3>Prototipo UI/UX Interactivo</h3>
-                    <p>Diseño de interfaz centrado en el usuario y flujo de navegación optimizado para aplicaciones web modernas.</p>
-                    <span class="tag">HTML/CSS</span>
-                    <span class="tag">Diseño</span>
+                <article class="card" data-category="ui">
+                    <div>
+                        <h3>Prototipo y Flujo SIVC</h3>
+                        <p>Diseño de interfaz y experiencia de usuario centrado en flujos claros, navegación intuitiva y prototipado iterativo.</p>
+                        <div class="tags">
+                            <span class="tag">Figma</span>
+                            <span class="tag">UI/UX</span>
+                            <span class="tag">Prototipado</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span style="color: var(--text-muted); font-size: 0.85rem;">Diseño de Producto</span>
+                        <button class="link-btn" onclick="openModal('sivc')">Ver detalles →</button>
+                    </div>
                 </article>
+            </div>
+        </section>
+
+        <section id="habilidades" class="container">
+            <div class="section-header">
+                <h2 class="section-title">Habilidades Técnicas</h2>
+            </div>
+
+            <div class="grid">
+                <div class="skill-box">
+                    <h3>Lenguajes y Paradigmas</h3>
+                    <div class="skill-item">
+                        <div class="skill-label"><span>Java (POO / Patrones)</span><span>85%</span></div>
+                        <div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label"><span>C++ (Estructuras de Datos)</span><span>80%</span></div>
+                        <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label"><span>HTML5 / CSS3 / JavaScript</span><span>80%</span></div>
+                        <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <h3>Herramientas y Flujo de Trabajo</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">Control de versiones, diseño colaborativo y organización de código:</p>
+                    <div class="tags">
+                        <span class="tag">Git & GitHub</span>
+                        <span class="tag">IntelliJ IDEA</span>
+                        <span class="tag">VS Code</span>
+                        <span class="tag">Figma</span>
+                        <span class="tag">Lucid</span>
+                        <span class="tag">Canva</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="container">
+            <div class="section-header">
+                <h2 class="section-title">Contacto</h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="skill-box">
+                    <h3>Hablemos</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
+                        ¿Tienes una idea, proyecto académico o colaboración en mente? Envía un mensaje o copia mi correo directamente.
+                    </p>
+                    <div class="hero-actions" style="justify-content: flex-start;">
+                        <button id="copyEmailBtn" class="btn btn-outline" type="button">Copiar correo</button>
+                        <a href="https://github.com/zofysofia0812-sys" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver GitHub</a>
+                    </div>
+                    <p id="copyFeedback" class="status-msg"></p>
+                </div>
+
+                <form id="contactForm" class="skill-box" novalidate>
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input id="name" name="name" type="text" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input id="email" name="email" type="email" placeholder="tu@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Enviar mensaje</button>
+                    <p id="formStatus" class="status-msg"></p>
+                </form>
             </div>
         </section>
     </main>
 
-    <footer id="contacto">
-        <p>Desarrollado y desplegado con GitHub Pages &bull; 2026</p>
+    <footer>
+        <p>Portafolio Estático en GitHub Pages &bull; 2026</p>
     </footer>
 
+    <!-- Modal de Detalles del Proyecto -->
+    <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <div class="modal-top">
+                <h3 id="modalTitle">Título del proyecto</h3>
+                <button id="closeModal" class="icon-btn" type="button" aria-label="Cerrar ventana">✕</button>
+            </div>
+            <p id="modalDesc" style="color: var(--text-muted);"></p>
+            <ul id="modalHighlights"></ul>
+            <div style="text-align: right;">
+                <button id="modalOkBtn" class="btn" type="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Tema Oscuro / Claro con persistencia
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+
+        function applyTheme(theme) {
+            htmlEl.setAttribute('data-theme', theme);
+            localStorage.setItem('portfolio-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme);
+        });
+
+        // 2. Menú móvil
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+        });
+
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navMenu.classList.remove('open'));
+        });
+
+        // 3. Filtro de proyectos
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+                cards.forEach(card => {
+                    const match = filter === 'all' || card.dataset.category === filter;
+                    card.classList.toggle('hidden', !match);
+                });
+            });
+        });
+
+        // 4. Modal de proyectos
+        const projectDetails = {
+            gestion: {
+                title: 'Sistema Modular de Gestión',
+                desc: 'Diseño enfocado en mantenibilidad y extensibilidad mediante separación clara de responsabilidades.',
+                highlights: [
+                    'Aplicación de principios SOLID y encapsulamiento.',
+                    'Uso de interfaces y patrones para facilitar pruebas y cambios.',
+                    'Manejo ordenado de errores y validaciones.'
+                ]
+            },
+            grafos: {
+                title: 'Simulador de Redes en Grafos',
+                desc: 'Simulación interactiva en C++ modelando conexiones, recorridos y estados del sistema.',
+                highlights: [
+                    'Representación mediante listas de adyacencia y estructuras dinámicas.',
+                    'Seguimiento de estados, roles e inventarios en tiempo de ejecución.',
+                    'Registro cronológico de eventos en archivo.'
+                ]
+            },
+            sivc: {
+                title: 'Prototipo y Flujo SIVC',
+                desc: 'Definición de pantallas, jerarquía visual y recorridos de usuario para validar la solución.',
+                highlights: [
+                    'Prototipos de baja y media fidelidad en Figma.',
+                    'Consistencia visual y claridad en acciones clave.',
+                    'Iteración rápida a partir de retroalimentación.'
+                ]
+            }
+        };
+
+        const modal = document.getElementById('projectModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalHighlights = document.getElementById('modalHighlights');
+
+        function openModal(key) {
+            const data = projectDetails[key];
+            if (!data) return;
+            modalTitle.textContent = data.title;
+            modalDesc.textContent = data.desc;
+            modalHighlights.innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
+            modal.classList.add('open');
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+        }
+
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+        document.getElementById('modalOkBtn').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // 5. Copiar correo y formulario de contacto
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        const copyFeedback = document.getElementById('copyFeedback');
+        const sampleEmail = 'contacto@ejemplo.com';
+
+        copyEmailBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(sampleEmail);
+                copyFeedback.textContent = `Correo copiado (${sampleEmail}). Recuerda cambiarlo por el tuyo.`;
+            } catch {
+                copyFeedback.textContent = `Correo: ${sampleEmail}`;
+            }
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !message) {
+                formStatus.style.color = '#ef4444';
+                formStatus.textContent = 'Por favor completa todos los campos.';
+                return;
+            }
+
+            formStatus.style.color = 'var(--success)';
+            formStatus.textContent = `Gracias, ${name}. Tu mensaje fue validado (conecta Formspree o similar para enviarlo a tu correo real).`;
+            contactForm.reset();
+        });
+    </script>
 </body>
 </html>
